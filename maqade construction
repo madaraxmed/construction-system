@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Construction Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>🏗️ Maqade Construction Management</h1>
+  <div id="dashboard">
+    <button onclick="showProjects()">Mashruucyada</button>
+    <button onclick="showEmployees()">Shaqaalaha</button>
+    <button onclick="showMaterials()">Qalabka</button>
+  </div>
+  <div id="content"></div>
+  <script src="app.js"></script>
+</body>
+</html>async function showProjects() {
+  const res = await fetch("projects.json");
+  const data = await res.json();
+  let html = "<h2>Mashruucyada socda</h2><ul>";
+  data.forEach(p => {
+    html += `<li>${p.name} - ${p.budget}$ - Status: ${p.status}</li>`;
+  });
+  html += "</ul>";
+  document.getElementById("content").innerHTML = html;
+}
+
+async function showEmployees() {
+  const res = await fetch("employees.json");
+  const data = await res.json();
+  let html = "<h2>Shaqaalaha</h2><ul>";
+  data.forEach(e => {
+    html += `<li>${e.name} - ${e.role}</li>`;
+  });
+  html += "</ul>";
+  document.getElementById("content").innerHTML = html;
+}
+
+async function showMaterials() {
+  const res = await fetch("materials.json");
+  const data = await res.json();
+  let html = "<h2>Qalabka</h2><ul>";
+  data.forEach(m => {
+    html += `<li>${m.name} - ${m.quantity} units</li>`;
+  });
+  html += "</ul>";
+  document.getElementById("content").innerHTML = html;
+}[
+  { "name": "Guri 4 qol", "budget": 12000, "status": "Socda" },
+  { "name": "Xafiis cusub", "budget": 8000, "status": "La dhammeeyay" }
+]
